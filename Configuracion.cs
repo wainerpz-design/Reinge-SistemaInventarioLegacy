@@ -5,7 +5,9 @@ namespace SistemaInventarioLegacy
     public class Configuracion
     {
         // NOTA: Cambiar estos valores según su entorno
-        public static string CadenaConexion = "Server=localhost;Database=InventarioLegacyDB;Trusted_Connection=True;";
+        public static string CadenaConexion =
+    Environment.GetEnvironmentVariable("ConnectionStrings__Inventario")
+    ?? "Server=localhost;Database=InventarioLegacyDB;Trusted_Connection=True;";
         
         public static string NombreEmpresa = "Distribuidora XYZ S.A.";
         public static string VersionSistema = "1.0.3";
